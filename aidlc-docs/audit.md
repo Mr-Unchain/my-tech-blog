@@ -725,6 +725,17 @@
 
 ---
 
+## New Dependency Advisories Investigated
+**Timestamp**: 2026-12-14T02:13:00Z
+**AI Response**: Latest completed main run 47765873200 (SHA 4f90c775e45f3db0112967baad9482143b10d33c, 2026-12-07) remains degraded: format and dependency audit fail. Artifact 16036571355 ZIP digest verified; JSON matches logs (57 findings, critical 8). Same source as run 46368207828 (56/critical 7); new critical cross-spawn advisory, not a source regression. Fresh 2026-12-14 scans found main 62 and this PR's previous lockfile 18 findings (critical 2). Patch cross-spawn 7.1.2, websocket-driver 0.8.3 / extensions 0.3.0; override css-what 8.1.0, tar 8.0.2 and minimatch@9 11.0.10 (other minimatch resolves 11.0.13). No root framework upgrade, audit --force, or downgrade. css-what/tar require major overrides because constrained upstream versions remain vulnerable; Node 22.23.4 satisfies engines. Candidate run 49196712841 passed audit 0, 77 tests, lint and production build. Fresh committed-lockfile verification on Linux/Windows follows. Review order remains #37 → #38 → #39; main unchanged.
+**Security Compliance**: SECURITY-06/10/13: official registry, committed lockfile, pinned read-only CI; no main push, merge, deployment or production writes. Cloud runtime unavailable; provider CI used for necessary new-advisory remediation.
+
+
+Committed-lockfile verification: application SHA 2fb3a973953ce164bdcd0e1117a0b9fd0db98382, run [49196950873](https://github.com/Mr-Unchain/my-tech-blog/actions/runs/49196950873). Linux Ubuntu 24.04 and Windows 2022 both passed fresh npm ci, strict npm audit (0), all 77 tests, lint and production build on Node 22.23.4. Temporary branch-only verifier removed; cleanup changes only records and CI. Main remains unmodified and review is pending.
+
+
+---
+
 ## Mechanical Formatting Remediation
 **Timestamp**: 2026-11-16T05:01:00Z
 **User Input**: 「では早速対応をお願い。」 (continuing the authorized remediation)
@@ -740,5 +751,5 @@
 **Security Compliance**: All applicable changed-source and dependency checks passed. Temporary actions/contents read permissions were removed with the verifier; production workflow permissions and credentials are unchanged. Cloud executor capability lookup remains unavailable and was not represented as a repository regression.
 
 
-## Advisory refresh — 2026-12-14
-Inherited PR #38's minimal dependency advisory fixes (cross-spawn, websocket-driver/extensions, css-what, tar and minimatch), preserving all previously formatted source files. Candidate run 49196712841: audit 0, 77 tests, lint/build passed. Main run 47765873200 / SHA 4f90c775e45f3db0112967baad9482143b10d33c remains degraded; no main update. Fresh full diagnostics on both Linux and Windows will verify this combined branch. Review order #37 → #38 → #39.
+## Advisory refresh verification — 2026-12-14
+Inherited PR #38's seven patched transitive packages; preserved all 70 formatted source files. Application source 02663bb6232826550d3c2845507a27d56ff598e0, verifier-only follow-up f39e9e41863cb770b3a4b76c80a59ad7082e38fd, run [49197319557](https://github.com/Mr-Unchain/my-tech-blog/actions/runs/49197319557): Ubuntu 24.04 and Windows 2022 both healthy, six checks passed, 77 tests, npm audit 0. Initial Windows run 49197057408 passed five checks; formatting failed because checkout converted LF to CRLF. Preserving repository LF before checkout made the unchanged application source pass. This was verifier environment behavior, not a code regression; no formatter configuration or article changes were made. Temporary workflow removed. Main run 47765873200 / SHA 4f90c775e45f3db0112967baad9482143b10d33c remains degraded; PRs #37/#38/#39 await review. Archived Dec7 audit57 (critical8) versus Nov30 audit56 (critical7), fresh Dec14 main audit62; new advisory rather than source change. Artifact16036571355 digest verified, JSON read and matched logs. Cloud execution unavailable; read-only branch CI used only for new-advisory remediation.
