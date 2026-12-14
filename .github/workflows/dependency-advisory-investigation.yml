@@ -4,42 +4,45 @@ on:
     branches: [codex/security-dependencies-20261116]
 permissions:
   contents: read
+concurrency:
+  group: advisory-investigation
+  cancel-in-progress: true
 jobs:
-  audit:
-    name: audit-${{ matrix.label }}
+  candidate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - label: main
-            ref: 4f90c775e45f3db0112967baad9482143b10d33c
-          - label: pr38
-            ref: 66d485f3dd6b4cf958f4d495b2b5417bc8681b5b
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ${{ matrix.ref }}
+          ref: 66d485f3dd6b4cf958f4d495b2b5417bc8681b5b
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.23.4'
-      - run: npm ci --ignore-scripts
-      - name: Full audit
-        continue-on-error: true
-        run: npm audit --json
-  inspect-report:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      actions: read
-    steps:
-      - name: Read completed diagnostic artifact
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - run: npm ci
+      - name: Minimal remediation candidate
         run: |
-          gh api repos/Mr-Unchain/my-tech-blog/actions/artifacts/16036571355/zip >/tmp/diagnostic.zip
-          echo '458c3bb2e3c7511839023b35eca17637a7e680ccef961f8edba78ce13a41557f  /tmp/diagnostic.zip' | sha256sum --check --status
-          unzip -p /tmp/diagnostic.zip repository-diagnostics.json >/tmp/diagnostic.json
-          node -e "const fs=require('node:fs'); const r=JSON.parse(fs.readFileSync('/tmp/diagnostic.json','utf8')); console.log('REPORT_JSON '+JSON.stringify(r));"
+          node --input-type=module <<'CANDIDATE'
+          import fs from 'node:fs';
+          import {execFileSync,spawnSync} from 'node:child_process';
+          const pkg=JSON.parse(fs.readFileSync('package.json','utf8'));
+          pkg.overrides['minimatch@9']='11.0.10';
+          pkg.overrides['css-what']='8.1.0';
+          fs.writeFileSync('package.json',JSON.stringify(pkg,null,2)+'\n');
+          execFileSync('npm',['install','--ignore-scripts','--no-audit'],{stdio:'inherit'});
+          const result=spawnSync('npm',['audit','fix','--ignore-scripts'],{stdio:'inherit'});
+          if(result.error)throw result.error;
+          for(const path of ['package.json','package-lock.json']){
+           const content=fs.readFileSync(path,'utf8'),total=Math.ceil(content.length/12000);
+           for(let index=0;index<total;index++)console.log('CODEX_CHUNK '+JSON.stringify({path,index,total,data:content.slice(index*12000,(index+1)*12000)}));
+          }
+          
+          CANDIDATE
+      - name: Audit
+        run: npm audit --json
+      - name: Tests
+        run: npm test -- --run
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build
