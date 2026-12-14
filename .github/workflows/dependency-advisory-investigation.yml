@@ -28,6 +28,7 @@ jobs:
           const pkg=JSON.parse(fs.readFileSync('package.json','utf8'));
           pkg.overrides['minimatch@9']='11.0.10';
           pkg.overrides['css-what']='8.1.0';
+          pkg.overrides['tar']='8.0.2';
           fs.writeFileSync('package.json',JSON.stringify(pkg,null,2)+'\n');
           execFileSync('npm',['install','--ignore-scripts','--no-audit'],{stdio:'inherit'});
           const result=spawnSync('npm',['audit','fix','--ignore-scripts'],{stdio:'inherit'});
