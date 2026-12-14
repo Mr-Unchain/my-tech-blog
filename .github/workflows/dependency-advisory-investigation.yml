@@ -1,0 +1,22 @@
+name: Verify advisory remediation
+on:
+  push:
+    branches: [codex/format-diagnostics-baseline-20261116]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.4'
+      - run: npm ci
+      - run: node .codex/skills/diagnose-repository/scripts/run-diagnostics.mjs

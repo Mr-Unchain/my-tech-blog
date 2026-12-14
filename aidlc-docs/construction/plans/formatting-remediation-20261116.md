@@ -18,3 +18,7 @@ This is mechanical formatting of existing source. The temporary verifier is repo
 
 ## Final evidence
 Run 43807869408 verified application commit cbac13d53ffa3781d9bc45077c99b83aeb42f48c. The unchanged repository diagnostic script returned healthy at 2026-11-16T05:05:24.811Z; all six checks passed, including 77 tests and zero npm audit findings. Browser verification passed on three routes at 1440/390 px, including real React theme toggles, HMR, Tailwind and JSON-LD. Original artifact 13650912486 from run 42564755361 was downloaded, its SHA-256 verified, and its degraded JSON parsed for comparison. Final cleanup changes only this record, state, audit and the temporary verifier; verified application source is unchanged.
+
+
+## Advisory refresh — 2026-12-14
+Inherited PR #38's minimal dependency advisory fixes (cross-spawn, websocket-driver/extensions, css-what, tar and minimatch), preserving all previously formatted source files. Candidate run 49196712841: audit 0, 77 tests, lint/build passed. Main run 47765873200 / SHA 4f90c775e45f3db0112967baad9482143b10d33c remains degraded; no main update. Fresh full diagnostics on both Linux and Windows will verify this combined branch. Review order #37 → #38 → #39.
