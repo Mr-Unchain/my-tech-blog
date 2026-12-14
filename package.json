@@ -76,6 +76,8 @@
     "path-to-regexp": "6.3.0",
     "zod": "4.6.7",
     "postcss-selector-parser@6.0.10": "6.1.6",
-    "minimatch@9": "11.0.8"
+    "minimatch@9": "11.0.10",
+    "css-what": "8.1.0",
+    "tar": "8.0.2"
   }
 }

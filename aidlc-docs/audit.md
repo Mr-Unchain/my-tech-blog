@@ -721,3 +721,11 @@
 **Timestamp**: 2026-11-16T04:57:35Z
 **AI Response**: Run 43806832219 verified committed application source bea346d2455feb91ce1063e4138034da8ae59e7e with a fresh npm ci, zero npm audit findings, 77 tests, lint, production build, changed-file formatting, valid home/article/category JSON-LD and Chromium at 1440/390 px (six page/viewport cases). Browser checks exposed the old fixed localhost:3000 HMR override; removed it so the client follows the actual server port and verified each HMR connection. Removed temporary branch-only CI from the final patch and prepared a review PR based on PR #37. Production Firebase writes and deployment were not performed. Global formatting drift is handled separately.
 **Security Compliance**: Patched supported frameworks, least-privilege CI, committed lockfile and scoped overrides satisfy applicable supply-chain verification. No new identity, API permission or production configuration is introduced.
+
+
+---
+
+## New Dependency Advisories Investigated
+**Timestamp**: 2026-12-14T02:13:00Z
+**AI Response**: Latest completed main run 47765873200 (SHA 4f90c775e45f3db0112967baad9482143b10d33c, 2026-12-07) remains degraded: format and dependency audit fail. Artifact 16036571355 ZIP digest verified; JSON matches logs (57 findings, critical 8). Same source as run 46368207828 (56/critical 7); new critical cross-spawn advisory, not a source regression. Fresh 2026-12-14 scans found main 62 and this PR's previous lockfile 18 findings (critical 2). Patch cross-spawn 7.1.2, websocket-driver 0.8.3 / extensions 0.3.0; override css-what 8.1.0, tar 8.0.2 and minimatch@9 11.0.10 (other minimatch resolves 11.0.13). No root framework upgrade, audit --force, or downgrade. css-what/tar require major overrides because constrained upstream versions remain vulnerable; Node 22.23.4 satisfies engines. Candidate run 49196712841 passed audit 0, 77 tests, lint and production build. Fresh committed-lockfile verification on Linux/Windows follows. Review order remains #37 → #38 → #39; main unchanged.
+**Security Compliance**: SECURITY-06/10/13: official registry, committed lockfile, pinned read-only CI; no main push, merge, deployment or production writes. Cloud runtime unavailable; provider CI used for necessary new-advisory remediation.
