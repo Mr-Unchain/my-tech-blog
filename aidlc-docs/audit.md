@@ -732,3 +732,24 @@
 
 
 Committed-lockfile verification: application SHA 2fb3a973953ce164bdcd0e1117a0b9fd0db98382, run [49196950873](https://github.com/Mr-Unchain/my-tech-blog/actions/runs/49196950873). Linux Ubuntu 24.04 and Windows 2022 both passed fresh npm ci, strict npm audit (0), all 77 tests, lint and production build on Node 22.23.4. Temporary branch-only verifier removed; cleanup changes only records and CI. Main remains unmodified and review is pending.
+
+
+---
+
+## Mechanical Formatting Remediation
+**Timestamp**: 2026-11-16T05:01:00Z
+**User Input**: 「では早速対応をお願い。」 (continuing the authorized remediation)
+**AI Response**: Prepared only the existing 70 source-format deviations with npm run format, preserving formatter settings, ignore rules, dependencies and article bodies. Candidate run 43806859783 passed complete formatting, zero audit findings, 77 tests, lint, build, JSON-LD, working HMR and six Chromium route/viewport cases. Combined committed-source verification follows, including the exact diagnostic script, original artifact digest/JSON and actual React theme interaction. This branch builds on PR #38 and will be reviewed separately.
+**Security Compliance**: Formatting does not change authorization, data handling or infrastructure. The temporary verifier grants only repository-scoped contents/actions read permissions for the requested artifact inspection.
+
+
+---
+
+## Combined Remediation Verified
+**Timestamp**: 2026-11-16T05:10:12Z
+**AI Response**: GitHub Actions run 43807869408 verified committed application source cbac13d53ffa3781d9bc45077c99b83aeb42f48c with a fresh npm ci. The exact scheduled diagnostic script reported healthy at 2026-11-16T05:05:24.811Z: content validation, lint, complete formatting, 77 unit tests, production build and dependency audit all passed (0 vulnerabilities). Chromium verified home/article/category at 1440 and 390 px, real React theme toggles, valid JSON-LD, working HMR, Tailwind utilities and no horizontal overflow or client errors. Downloaded original artifact 13650912486, checked ZIP digest 94658bad573f2d9dbfc1eced5d28e16f78115b66fca35ac566f922e3ad6d4cd6, and parsed its degraded JSON (format and dependency-audit failed) as the comparison baseline. Removed the last temporary verifier from the final diff. PR #37 and PR #38 remain open; prepare the formatting-only PR based on #38. main remains 4f90c775e45f3db0112967baad9482143b10d33c; no direct push or merge occurred.
+**Security Compliance**: All applicable changed-source and dependency checks passed. Temporary actions/contents read permissions were removed with the verifier; production workflow permissions and credentials are unchanged. Cloud executor capability lookup remains unavailable and was not represented as a repository regression.
+
+
+## Advisory refresh verification — 2026-12-14
+Inherited PR #38's seven patched transitive packages; preserved all 70 formatted source files. Application source 02663bb6232826550d3c2845507a27d56ff598e0, verifier-only follow-up f39e9e41863cb770b3a4b76c80a59ad7082e38fd, run [49197319557](https://github.com/Mr-Unchain/my-tech-blog/actions/runs/49197319557): Ubuntu 24.04 and Windows 2022 both healthy, six checks passed, 77 tests, npm audit 0. Initial Windows run 49197057408 passed five checks; formatting failed because checkout converted LF to CRLF. Preserving repository LF before checkout made the unchanged application source pass. This was verifier environment behavior, not a code regression; no formatter configuration or article changes were made. Temporary workflow removed. Main run 47765873200 / SHA 4f90c775e45f3db0112967baad9482143b10d33c remains degraded; PRs #37/#38/#39 await review. Archived Dec7 audit57 (critical8) versus Nov30 audit56 (critical7), fresh Dec14 main audit62; new advisory rather than source change. Artifact16036571355 digest verified, JSON read and matched logs. Cloud execution unavailable; read-only branch CI used only for new-advisory remediation.
