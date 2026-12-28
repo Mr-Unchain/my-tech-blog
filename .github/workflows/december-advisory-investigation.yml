@@ -16,29 +16,9 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.23.4'
-      - run: npm ci
-      - name: Inspect official patch metadata
+      - name: Inspect official available fixes and runtime requirements
         run: |
-          npm view domutils@4.0.3 engines type exports dependencies --json
-          npm view parse5@8.1.1 engines type exports dependencies --json
-      - name: Prepare minimal candidate
-        run: |
-          node --input-type=module <<'CANDIDATE'
-          import fs from 'node:fs';
-          import {execFileSync,spawnSync} from 'node:child_process';
-          const p=JSON.parse(fs.readFileSync('package.json','utf8'));
-          p.overrides.domutils='4.0.3';
-          p.overrides.parse5='8.1.1';
-          fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');
-          execFileSync('npm',['install','--ignore-scripts','--no-audit'],{stdio:'inherit'});
-          const r=spawnSync('npm',['audit','fix','--ignore-scripts'],{stdio:'inherit'});
-          if(r.error)throw r.error;
-          for(const path of ['package.json','package-lock.json']){
-            const s=fs.readFileSync(path,'utf8'),total=Math.ceil(s.length/12000);
-            for(let index=0;index<total;index++)console.log('CODEX_CHUNK '+JSON.stringify({path,index,total,data:s.slice(index*12000,(index+1)*12000)}));
-          }
-          CANDIDATE
-      - run: npm audit --json
-      - run: npm test -- --run
-      - run: npm run lint
-      - run: npm run build
+          npm view domutils versions dist-tags engines type exports dependencies --json
+          npm view parse5 versions dist-tags engines type exports dependencies --json
+          npm view firebase@13.3.0 engines dependencies --json
+          npm view @firebase/app@0.16.6 engines --json
