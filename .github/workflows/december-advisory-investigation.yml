@@ -1,0 +1,43 @@
+name: Investigate December advisory changes
+on:
+  push:
+    branches: [codex/security-dependencies-20261116]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        include:
+          - label: main
+            ref: 4f90c775e45f3db0112967baad9482143b10d33c
+          - label: pr38
+            ref: 5cce6960795c445efe188726418daa304ad2775c
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.4'
+      - name: Read lockfile audit
+        continue-on-error: true
+        run: npm audit --package-lock-only --json
+  inspect-report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    steps:
+      - name: Verify and read original diagnostic artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api /repos/Mr-Unchain/my-tech-blog/actions/artifacts/17407485987/zip > report.zip
+          echo '86c1cac1eeb9edf40ec7b7b138b4f80d9deb19e3c30d0ac12987489deaf6a6f8  report.zip' | sha256sum -c -
+          unzip -p report.zip repository-diagnostics.json
