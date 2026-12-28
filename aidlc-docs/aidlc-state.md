@@ -100,6 +100,6 @@
 - **Baseline diagnostic**: Run 42564755361, main SHA 2b35ebf90d6d94c67ed3120f7e75abc5882404fa, degraded (format and dependency audit).
 - **Rendering repair**: PR #37; 77 tests, lint, build and rendered JSON-LD verified.
 - **Dependency repair**: Branch codex/security-dependencies-20261116; run 43806832219 verified a clean npm ci, zero audit findings, 77 tests, lint, build, JSON-LD and six Chromium page/viewport cases with working HMR.
-- **Runtime**: Node >=22.23.4 within 22.x (.nvmrc: 22.23.4).
+- **Runtime**: Node >=24.12.0 within 24.x (.nvmrc: 24.12.0); supersedes the earlier Node22-only requirement after Firebase engine verification (2026-12-28).
 - **Remaining work**: Separate mechanical formatting PR; do not treat main as repaired until review PRs are merged and main diagnostics confirm it.
 - **Infrastructure limit**: Cloud executor capability lookup failed; repository changes were verified in isolated read-only GitHub Actions jobs. Reusable Cloud settings were not changed.
