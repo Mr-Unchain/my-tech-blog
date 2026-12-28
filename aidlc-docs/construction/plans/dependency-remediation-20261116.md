@@ -49,3 +49,11 @@ Latest completed main run 47765873200 (SHA 4f90c775e45f3db0112967baad9482143b10d
 
 
 Committed-lockfile verification: application SHA 2fb3a973953ce164bdcd0e1117a0b9fd0db98382, run [49196950873](https://github.com/Mr-Unchain/my-tech-blog/actions/runs/49196950873). Linux Ubuntu 24.04 and Windows 2022 both passed fresh npm ci, strict npm audit (0), all 77 tests, lint and production build on Node 22.23.4. Temporary branch-only verifier removed; cleanup changes only records and CI. Main remains unmodified and review is pending.
+
+
+## Advisory and runtime refresh — 2026-12-28
+Main run 50727789449 (2026-12-21 13:24–13:25 JST), SHA 4f90c775e45f3db0112967baad9482143b10d33c, degraded: format/audit fail, other four checks and 75 tests pass; audit63 (critical9/high32/moderate18/low4), versus previous run49290351797 audit62. Artifact17407485987 digest86c1cac1eeb9edf40ec7b7b138b4f80d9deb19e3c30d0ac12987489deaf6a6f8 verified and JSON equals logs. New critical package is old Vite, GHSA-p4f5-76q4-ffq7; existing Vite8.3.8 in this PR is already outside affected ranges. No main source regression. Read-only investigation run52206751250 found current main73 versus this PR17 (high16/moderate1/critical0); these fresh scans are separate from archived63.
+
+Patch current PR's newly disclosed domutils (GHSA-42h4-gpjh-8xhf and related) and parse5 (GHSA-wp8c-jm64-5g84) via exact overrides domutils4.1.2 / parse5 8.1.1; upstream constraints lack patched compatible releases. Compatible npm audit fix updates semver7.8.6 and6.3.2. No --force or root-framework downgrade. Official registry metadata checked; candidate run52207215877 passed strict audit0, 77 tests, lint/build. These major transitive overrides require full committed-source verification.
+
+Also confirmed existing Firebase13.3.0's locked @firebase modules require Node>=24.12.0; prior Node22-only declaration was incompatible. Align package engines >=24.12.0 <25, .nvmrc24.12.0 and scheduled diagnostic Node24.12.0. Cron, read permissions and artifact retention unchanged. Linux/Windows fresh npm ci --engine-strict verification follows. Production runtime/deployment settings require reviewer attention; no production configuration change or main merge was performed.
